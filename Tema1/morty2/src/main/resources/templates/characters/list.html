@@ -12,26 +12,20 @@
           crossorigin="anonymous">
 </head>
 <body>
-<nav class="navbar navbar-inverse">
-    <div class="container">
-        <a class="navbar-brand" href="/">Rick & Morty</a>
-        <ul class="nav navbar-nav">
-            <li><a href="/characters">Characters</a></li>
-            <li><a href="/episodes">Episodes</a></li>
-            <li><a href="/locations">Locations</a></li>
-        </ul>
-    </div>
-</nav>
+
+<div th:replace="~{menu :: navbar}"></div>
 
 <div class="container" th:fragment="content">
     <h1>Characters</h1>
+    <a class="btn btn-primary btn-sm" th:href="@{/characters/create}">Crear Character</a>
+
     <table class="table table-striped table-hover">
         <thead>
         <tr>
             <th>Name</th>
             <th>Status</th>
             <th>Species</th>
-            <th>Action</th>
+            <th>Acciones</th>
         </tr>
         </thead>
         <tbody>
@@ -41,6 +35,12 @@
             <td th:text="${c.species}"></td>
             <td>
                 <a class="btn btn-primary btn-sm" th:href="@{|/characters/${c.id}|}">View</a>
+            </td>
+            <td>
+                <a class="btn btn-primary btn-sm" th:href="@{|/characters/edit/${c.id}|}">Editar</a>
+            </td>
+            <td>
+                <a class="btn btn-danger btn-sm" th:href="@{|/characters/delete/${c.id}|}">Eliminar</a>
             </td>
         </tr>
         </tbody>

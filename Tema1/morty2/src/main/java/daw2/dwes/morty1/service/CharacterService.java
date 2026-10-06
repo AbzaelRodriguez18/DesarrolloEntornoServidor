@@ -26,14 +26,13 @@ public class CharacterService {
         return CharacterRepository.findById(id).orElse(null);
     }
 
-    public void borrarPersonaje(Long id) {
-        CharacterRepository.deleteById(id);
+    public void Guardar(Character character) {
+        CharacterRepository.save(character);
     }
 
-    public void crearPersonajeConUbicacion(Character personaje, Location ubicacion) {
-        Location ubicacionGuardada = LocationRepository.save(ubicacion);
-        personaje.setLocation(ubicacionGuardada);
-        CharacterRepository.save(personaje);
+
+    public void borrarPersonaje(Long id) {
+        CharacterRepository.deleteById(id);
     }
 
     public List<Character> obtenerPersonajesMasAltosQue(Double altura) {

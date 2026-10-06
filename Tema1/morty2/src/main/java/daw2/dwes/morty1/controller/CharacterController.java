@@ -5,9 +5,7 @@ import daw2.dwes.morty1.model.Location;
 import daw2.dwes.morty1.service.CharacterService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/characters")
@@ -32,24 +30,31 @@ public class CharacterController {
     @GetMapping("/delete/{id}")
     public String borrarPersonaje(@PathVariable Long id) {
         service.borrarPersonaje(id);
-        return "redirect:/episodes/list";
+        return "redirect:/characters";
     }
 
     @GetMapping("/create")
-    public String crearPersonajeConUbicacion() {
-        Location ubicacion = new Location();
-        ubicacion.setName("Planeta Hardcoded");
-        ubicacion.setDimension("Dimensión X");
-
-        Character personaje = new Character();
-        personaje.setName("Personaje Nuevo");
-        personaje.setHeight(1.80f);
-        personaje.setSpecies("Alien");
-
-        service.crearPersonajeConUbicacion(personaje, ubicacion);
-
-        return "redirect:/characters/list";
+    public String MostrarFormulario(Model model) {
+        Character character = new Character();
+        character.setLocation(null);
+        character.setEpisodes(null);
+        model.addAttribute("character", character);
+        return "characters/form";
     }
+
+    @PostMapping("/guardar")
+    public String GuardarFormulario(@ModelAttribute Character character ) {
+        service.Guardar(character);
+        return "redirect:/characters";
+    }
+
+
+    @GetMapping("/edit/{id}")
+    public String EditarPersonaje(@PathVariable Long id, Model model) {
+        model.addAttribute("character", service.findById(id));
+        return "characters/form";
+    }
+
 
     @GetMapping("/list")
     public String listarPersonajes(Model modelo) {

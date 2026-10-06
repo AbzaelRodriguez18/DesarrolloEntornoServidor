@@ -9,11 +9,11 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>daw2.dwes</groupId>
-    <artifactId>morty1</artifactId>
+    <artifactId>morty2</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>war</packaging>
-    <name>morty1</name>
-    <description>morty1</description>
+    <name>morty2</name>
+    <description>morty2</description>
     <url/>
     <licenses>
         <license/>
