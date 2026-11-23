@@ -19,6 +19,30 @@
     <h1>Characters</h1>
     <a class="btn btn-primary btn-sm" th:href="@{/characters/create}">Crear Character</a>
 
+
+
+    <form th:action="@{/characters/filtrar}"
+          th:object="${CharacterBusquedaDTO}"
+          method="get">
+
+
+        <label>Nombre del Personaje:</label>
+        <input type="text" th:field="*{name}">
+        <span th:errors="*{name}"></span>
+        <br>
+
+        <label>Nombre De Su Localicacion</label>
+        <input type="text" th:field="*{nameLocation}">
+        <span th:errors="*{nameLocation}"></span>
+        <br>
+
+        <button type="submit"
+                th:text="${'Buscar'}">
+        </button>
+
+    </form>
+
+
     <table class="table table-striped table-hover">
         <thead>
         <tr>

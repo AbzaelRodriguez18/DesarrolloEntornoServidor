@@ -86,6 +86,13 @@ public class CharacterService {
         return characterRepository.encontrarPorAlturaMayorQue(altura);
     }
 
+    public List<Character> obtenerPorNombreOLocation(String nombre, String nombreLocation) {
+        return characterRepository.encontrarPornombreOLocation(
+                nombre == null ? "" : nombre.trim(),
+                nombreLocation == null ? "" : nombreLocation.trim()
+        );
+    }
+
     public List<Object[]> obtenerEstadisticasPersonajes() {
         return characterRepository.encontrarEstadisticasPersonajeUbicacionEpisodios();
     }

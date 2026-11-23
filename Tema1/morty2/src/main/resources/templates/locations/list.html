@@ -16,7 +16,7 @@
 
     <h1>Locations</h1>
 
-
+    <!-- Botón para crear -->
     <a th:href="@{/locations/create}" class="btn btn-success">
         Crear localización
     </a>
@@ -40,11 +40,11 @@
             <td th:text="${l.dimension}"></td>
 
             <td>
+                
                 <a class="btn btn-info btn-sm"
                    th:href="@{|/locations/${l.id}|}">
                     Ver
                 </a>
-
                 <a class="btn btn-primary btn-sm"
                    th:href="@{/locations/edit/{id}(id=${l.id})}">
                     Editar

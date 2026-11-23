@@ -2,6 +2,7 @@
 package daw2.dwes.morty1.controller;
 
 import daw2.dwes.morty1.model.Character;
+import daw2.dwes.morty1.model.dto.CharacterBusquedaDTO;
 import daw2.dwes.morty1.model.dto.CharacterDTO;
 import daw2.dwes.morty1.service.CharacterService;
 import daw2.dwes.morty1.service.LocationService;
@@ -34,6 +35,7 @@ public class CharacterController {
     @GetMapping
     public String list(Model model) {
         model.addAttribute("characters", service.findAll());
+        model.addAttribute("CharacterBusquedaDTO", new CharacterBusquedaDTO());
         return "characters/list";
     }
 
@@ -47,6 +49,12 @@ public class CharacterController {
     public String borrarPersonaje(@PathVariable Long id) {
         service.borrarPersonaje(id);
         return "redirect:/characters";
+    }
+
+    @GetMapping("/filtrar")
+    public String filtro(Model model, @Valid @ModelAttribute("CharacterBusquedaDTO") CharacterBusquedaDTO dto) {
+        model.addAttribute("characters", service.obtenerPorNombreOLocation(dto.getName(),dto.getNameLocation()));
+        return "characters/list";
     }
 
     // FORMULARIO CREAR
