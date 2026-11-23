@@ -43,8 +43,8 @@ public class Character {
     @ManyToMany
     @JoinTable(
             name = "character_episode",
-            joinColumns = @JoinColumn(name="episode_id"),
-            inverseJoinColumns = @JoinColumn(name="character_id")
+            joinColumns = @JoinColumn(name = "character_id"),
+            inverseJoinColumns = @JoinColumn(name = "episode_id")
     )
     private List<Episode> episodes = new ArrayList<>();
 }

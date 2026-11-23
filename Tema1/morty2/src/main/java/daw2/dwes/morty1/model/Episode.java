@@ -3,6 +3,7 @@ package daw2.dwes.morty1.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -25,6 +26,6 @@ public class Episode {
     private String episodeCode;
 
     @ManyToMany(mappedBy = "episodes")
-    private Set<Character> Characters;
+    private Set<Character> characters = new HashSet<>();
 }
 
